@@ -76,7 +76,7 @@ rustls-native-certs.workspace = true
 windows-sys.workspace = true
 # Windows' own proxy settings for "Use system settings", without the environment's (src/net.rs, #2228);
 # the version hyper-util already reads them with.
-windows-registry = "0.6.1"
+windows-registry = "0.101.0"
 
 # 32-bit Windows and Windows 7's builds (docs/windows-7.md): QuickJS's bindings don't come with it
 # for those targets, so they are made from its C headers as it builds (libclang, as BoringSSL's are).
