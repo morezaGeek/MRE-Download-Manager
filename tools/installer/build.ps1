@@ -55,7 +55,7 @@ if ($LASTEXITCODE -or -not $forms.win4) { throw "tools/release/version.py: no ve
 $version = $forms.display
 
 function Write-Sums {
-  $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "MisterDownloadManager-$version-*" }
+  $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "MRE-Download-Manager-$version-*" }
   $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
     Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
   $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
@@ -68,7 +68,7 @@ function Assert-Signed([string]$path) {
 }
 
 if ($SignedInstaller) {
-  $setup = Join-Path $dist "MisterDownloadManager-$version-setup$suffix.exe"
+  $setup = Join-Path $dist "MRE-Download-Manager-$version-setup$suffix.exe"
   if (-not (Test-Path -LiteralPath $setup)) { throw "no installer to replace: $setup" }
   Assert-Signed $SignedInstaller
   Copy-Item -LiteralPath $SignedInstaller $setup -Force
@@ -208,7 +208,7 @@ function New-Zip([string]$name, [bool]$portable) {
   if ($portable) {
     New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
     Set-Content -Encoding utf8 (Join-Path $stage "data\README.txt") @"
-This folder makes Mister Download Manager portable: the download list and settings are kept
+This folder makes MRE Download Manager portable: the download list and settings are kept
 here instead of in your profile, and nothing is written to the registry. Delete the folder to
 use the profile instead. Browser integration needs the installer.
 "@
@@ -238,8 +238,8 @@ use the profile instead. Browser integration needs the installer.
   }
 }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-New-Zip "MisterDownloadManager-$version-portable$suffix" $true
-New-Zip "MisterDownloadManager-$version-$plain" $false
+New-Zip "MRE-Download-Manager-$version-portable$suffix" $true
+New-Zip "MRE-Download-Manager-$version-$plain" $false
 Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
 
 Write-Sums

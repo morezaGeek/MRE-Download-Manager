@@ -20,7 +20,7 @@
 #ifndef FileVersion
   #error FileVersion is not set: build with tools/installer/build.ps1 (tools/release/version.py)
 #endif
-#define AppName "Mister Download Manager"
+#define AppName "MRE Download Manager"
 #define AppExe "misterdownloadmanager.exe"
 #define HostExe "misterdownloadmanager-nmhost.exe"
 #define Root "..\.."
@@ -45,11 +45,11 @@ AppId={{667DB4D8-32C2-4487-A0E5-5825BF29778C}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Ahmed Nefzaoui
-AppPublisherURL=https://github.com/anefzaoui/misterdownloadmanager
-AppSupportURL=https://github.com/anefzaoui/misterdownloadmanager/issues
-AppUpdatesURL=https://github.com/anefzaoui/misterdownloadmanager/releases
-AppCopyright=Copyright (C) 2026 Ahmed Nefzaoui
+AppPublisher=morezaGeek
+AppPublisherURL=https://github.com/morezaGeek/MRE-Download-Manager
+AppSupportURL=https://github.com/morezaGeek/MRE-Download-Manager/issues
+AppUpdatesURL=https://github.com/morezaGeek/MRE-Download-Manager/releases
+AppCopyright=Copyright (C) 2026 morezaGeek (based on Mister Download Manager)
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -83,14 +83,12 @@ SetupIconFile={#Root}\crates\app\assets\icons\app\mdm.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
 OutputDir={#Root}\target\dist
-; x64's keeps the name it had before there were others: MDM's Update now looks for it by name.
-; Windows 7's names "win7" and its processor (crates/tools/src/update.rs Install::assets_of).
 #ifdef Win7
-OutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-win7-{#Arch}
+OutputBaseFilename=MRE-Download-Manager-{#AppVersion}-setup-win7-{#Arch}
 #elif Arch == "x64"
-OutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup
+OutputBaseFilename=MRE-Download-Manager-{#AppVersion}-setup
 #else
-OutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-{#Arch}
+OutputBaseFilename=MRE-Download-Manager-{#AppVersion}-setup-{#Arch}
 #endif
 ; A 64 MB dictionary (#25): an 8 MB one (lzma2/max) only finds what repeats close by in the
 ; solid archive. A few MB smaller; building needs about 750 MB of memory, installing 64 MB.
@@ -105,7 +103,7 @@ VersionInfoVersion={#FileVersion}
 VersionInfoTextVersion={#AppVersion}
 VersionInfoProductVersion={#FileVersion}
 VersionInfoProductTextVersion={#AppVersion}
-VersionInfoCompany=Ahmed Nefzaoui
+VersionInfoCompany=morezaGeek
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign
