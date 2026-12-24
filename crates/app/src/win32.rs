@@ -12901,22 +12901,20 @@ fn classic_font_file(family: &egui::FontFamily) -> Option<std::path::PathBuf> {
     // their own faces, and `system-ui` is always the computer's own font (the way back from a
     // damaged file).
     let chosen = crate::theme::chosen_ui_font();
-    let is_preset = chosen
-        .as_deref()
-        .is_some_and(|p| crate::theme::preset_font(p).is_some());
+    let preset = chosen.as_deref().and_then(crate::theme::preset_font);
     let font = |name: &str| crate::theme::font_dir().join(name);
     match family {
         egui::FontFamily::Proportional | egui::FontFamily::Monospace => {
-            if is_preset {
-                None
+            if let Some(p) = preset {
+                p.system_file()
             } else {
                 Some(chosen.unwrap_or_else(|| font("segoeui.ttf")))
             }
         }
         egui::FontFamily::Name(name) => match &**name {
             "tahoma" => {
-                if is_preset {
-                    None
+                if let Some(p) = preset {
+                    p.system_file()
                 } else {
                     Some(chosen.unwrap_or_else(|| font("tahoma.ttf")))
                 }

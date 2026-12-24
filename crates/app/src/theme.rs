@@ -2163,19 +2163,37 @@ pub struct PresetFont {
 #[derive(Clone, Copy, Debug)]
 enum PresetFontSource {
     Embedded(&'static [u8]),
-    EguiDefault(&'static str),
+    #[cfg(windows)]
+    WindowsFile(&'static str),
 }
 
 impl PresetFont {
+    /// Whether this preset is available on the current machine.
+    pub fn available(&self) -> bool {
+        match self.source {
+            PresetFontSource::Embedded(_) => true,
+            #[cfg(windows)]
+            PresetFontSource::WindowsFile(file) => font_dir().join(file).is_file(),
+        }
+    }
+
+    /// Backing file path on disk when this preset refers to an installed system font.
+    #[cfg(windows)]
+    pub(crate) fn system_file(&self) -> Option<std::path::PathBuf> {
+        match self.source {
+            PresetFontSource::Embedded(_) => None,
+            PresetFontSource::WindowsFile(file) => Some(font_dir().join(file)),
+        }
+    }
+
     /// TrueType font bytes for this built-in preset.
     pub fn bytes(&self) -> Vec<u8> {
         match self.source {
             PresetFontSource::Embedded(bytes) => bytes.to_vec(),
-            PresetFontSource::EguiDefault(name) => egui::FontDefinitions::default()
-                .font_data
-                .get(name)
-                .map(|data| data.bytes().to_vec())
-                .unwrap_or_default(),
+            #[cfg(windows)]
+            PresetFontSource::WindowsFile(file) => {
+                std::fs::read(font_dir().join(file)).unwrap_or_default()
+            }
         }
     }
 }
@@ -2183,50 +2201,72 @@ impl PresetFont {
 /// Default selectable fonts offered in View → Font.
 pub const PRESET_FONTS: &[PresetFont] = &[
     PresetFont {
-        id: "preset:dejavu-sans",
-        label: "DejaVu Sans",
-        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/DejaVuSans.ttf")),
+        id: "preset:vazirmatn",
+        label: "Vazirmatn",
+        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/Vazirmatn-Regular.ttf")),
     },
     PresetFont {
-        id: "preset:dejavu-serif",
-        label: "DejaVu Serif",
-        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/DejaVuSerif.ttf")),
+        id: "preset:inter",
+        label: "Inter",
+        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/Inter-Regular.ttf")),
     },
     PresetFont {
-        id: "preset:dejavu-sans-mono",
-        label: "DejaVu Sans Mono",
-        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/DejaVuSansMono.ttf")),
+        id: "preset:poppins",
+        label: "Poppins",
+        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/Poppins-Regular.ttf")),
     },
     PresetFont {
-        id: "preset:liberation-sans",
-        label: "Liberation Sans",
+        id: "preset:lato",
+        label: "Lato",
+        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/Lato-Regular.ttf")),
+    },
+    PresetFont {
+        id: "preset:ubuntu",
+        label: "Ubuntu",
+        source: PresetFontSource::Embedded(include_bytes!("../assets/fonts/Ubuntu-Regular.ttf")),
+    },
+    PresetFont {
+        id: "preset:jetbrains-mono",
+        label: "JetBrains Mono",
         source: PresetFontSource::Embedded(include_bytes!(
-            "../assets/fonts/LiberationSans-Regular.ttf"
+            "../assets/fonts/JetBrainsMono-Regular.ttf"
         )),
     },
+    #[cfg(windows)]
     PresetFont {
-        id: "preset:liberation-serif",
-        label: "Liberation Serif",
-        source: PresetFontSource::Embedded(include_bytes!(
-            "../assets/fonts/LiberationSerif-Regular.ttf"
-        )),
+        id: "preset:segoe-ui",
+        label: "Segoe UI",
+        source: PresetFontSource::WindowsFile("segoeui.ttf"),
     },
+    #[cfg(windows)]
     PresetFont {
-        id: "preset:liberation-mono",
-        label: "Liberation Mono",
-        source: PresetFontSource::Embedded(include_bytes!(
-            "../assets/fonts/LiberationMono-Regular.ttf"
-        )),
+        id: "preset:segoe-ui-variable",
+        label: "Segoe UI Variable",
+        source: PresetFontSource::WindowsFile("SegUIVar.ttf"),
     },
+    #[cfg(windows)]
     PresetFont {
-        id: "preset:ubuntu-light",
-        label: "Ubuntu Light",
-        source: PresetFontSource::EguiDefault("Ubuntu-Light"),
+        id: "preset:calibri",
+        label: "Calibri",
+        source: PresetFontSource::WindowsFile("calibri.ttf"),
     },
+    #[cfg(windows)]
     PresetFont {
-        id: "preset:hack",
-        label: "Hack",
-        source: PresetFontSource::EguiDefault("Hack"),
+        id: "preset:arial",
+        label: "Arial",
+        source: PresetFontSource::WindowsFile("arial.ttf"),
+    },
+    #[cfg(windows)]
+    PresetFont {
+        id: "preset:tahoma",
+        label: "Tahoma",
+        source: PresetFontSource::WindowsFile("tahoma.ttf"),
+    },
+    #[cfg(windows)]
+    PresetFont {
+        id: "preset:consolas",
+        label: "Consolas",
+        source: PresetFontSource::WindowsFile("consola.ttf"),
     },
 ];
 

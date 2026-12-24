@@ -16702,7 +16702,7 @@ impl App {
         // The sizes sit in the Font menu itself: a submenu of a submenu can't open (Win32's
         // menus, and this one's, go two levels deep).
         let mut items = vec![system];
-        for preset in crate::theme::PRESET_FONTS {
+        for preset in crate::theme::PRESET_FONTS.iter().filter(|p| p.available()) {
             items.push(Radio(
                 crate::chrome::label(preset.label),
                 Cmd::InterfaceFontPreset(preset.id),
