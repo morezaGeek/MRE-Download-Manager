@@ -260,7 +260,7 @@ fn check_against(
 fn settled(joined: Result<Result<Found, String>, tokio::task::JoinError>) -> Result<Found, String> {
     joined.unwrap_or_else(|e| {
         tracing::warn!("the update check stopped: {e}");
-        Err(crate::i18n::t("Mister Download Manager hit an internal error").to_owned())
+        Err(crate::i18n::t("MRE Download Manager hit an internal error").to_owned())
     })
 }
 
@@ -606,7 +606,7 @@ impl Updates {
                     Some(Ok(Found::Latest)) => {
                         let line = crate::i18n::fmt(
                             crate::i18n::t(
-                                "You have the latest version of Mister Download Manager ({version}).",
+                                "You have the latest version of MRE Download Manager ({version}).",
                             ),
                             &[("version", VERSION)],
                         );
@@ -629,13 +629,13 @@ impl Updates {
                         let line = if self.switch {
                             crate::i18n::t(
                                 // i18n: Check for updates, offered once by the copy of MDM made for Windows 7 when it runs on Windows 10 or 11: what it is
-                                "This copy of Mister Download Manager is made for Windows 7, and this PC runs a newer Windows.",
+                                "This copy of MRE Download Manager is made for Windows 7, and this PC runs a newer Windows.",
                             )
                             .to_owned()
                         } else {
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "Mister Download Manager {version} is available (released {date}).",
+                                    "MRE Download Manager {version} is available (released {date}).",
                                 ),
                                 &[("version", &rel.version), ("date", &rel.date)],
                             )
@@ -1040,7 +1040,7 @@ impl About {
         window(
             ctx,
             "about",
-            "About Mister Download Manager",
+            "About MRE Download Manager",
             [
                 420.0,
                 236.0 + extra + crate::app::phone::phone_buttons_extra(ctx, 1),
@@ -1055,14 +1055,14 @@ impl About {
                     &p,
                     o.x + 80.0,
                     o.y + 28.0,
-                    crate::i18n::t("Mister Download Manager"),
+                    crate::i18n::t("MRE Download Manager"),
                     ink,
                 );
                 spoken_line(
                     ui,
                     r(o, 80.0, 14.0, 324.0, 18.0),
                     "about-name",
-                    crate::i18n::t("Mister Download Manager"),
+                    crate::i18n::t("MRE Download Manager"),
                 );
                 let version = crate::i18n::fmt(
                     crate::i18n::t("Version {version} ({commit})"),
@@ -1407,7 +1407,7 @@ impl TellFriend {
     pub(crate) fn message() -> String {
         crate::i18n::fmt(
             crate::i18n::t(
-                "I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}",
+                "I download with MRE Download Manager: fast, free, and it looks like the download manager you already know. {link}",
             ),
             &[("link", SITE)],
         )
@@ -1533,7 +1533,7 @@ impl TellFriend {
                             .collect::<String>()
                             .replace('+', "%20")
                     };
-                    let subject = crate::i18n::t("Mister Download Manager");
+                    let subject = crate::i18n::t("MRE Download Manager");
                     let opened = open::that_detached(format!(
                         "mailto:?subject={}&body={}",
                         enc(subject),

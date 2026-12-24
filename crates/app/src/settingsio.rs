@@ -420,11 +420,11 @@ impl Refused {
             Refused::Empty => crate::i18n::t("There is nothing to import: the text is empty."),
             // i18n: Options → Export / Import settings: what was pasted or picked is something else than settings copied or exported from Mister Download Manager
             Refused::NotSettings => crate::i18n::t(
-                "This isn't Mister Download Manager settings. Copy them with Copy as text, or save them with Export to a file, in the other MDM.",
+                "This isn't MRE Download Manager settings. Copy them with Copy as text, or save them with Export to a file, in the other MDM.",
             ),
             // i18n: Options → Export / Import settings: the file picked or the text pasted is far larger than settings are (over 1 MB)
             Refused::TooLarge => {
-                crate::i18n::t("This is too large to be Mister Download Manager settings.")
+                crate::i18n::t("This is too large to be MRE Download Manager settings.")
             }
         }
     }

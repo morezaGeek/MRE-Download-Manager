@@ -792,7 +792,7 @@ impl OptionsDialog {
                 .map_or("General", |(_, l)| *l)
         } else {
             // i18n: window title: the Options window
-            "Mister Download Manager Configuration"
+            "MRE Download Manager Configuration"
         };
         let outcome = window(ctx, "options", title, client, false, LIGHT_BG(), |ui, o| {
             if listing {
@@ -1139,7 +1139,7 @@ impl OptionsDialog {
                         o.y + 100.0 + grown,
                         // i18n: Options → Export / Import settings: above Import from a file... and Paste text
                         crate::i18n::t(
-                            "Bring settings from another Mister Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made.",
+                            "Bring settings from another MRE Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 416.0,
@@ -1286,7 +1286,7 @@ impl OptionsDialog {
                         o.y + 22.0 + 14.0 * lines as f32,
                         // i18n: Import settings: the settings were exported by a newer version of MDM
                         crate::i18n::t(
-                            "They come from a newer Mister Download Manager: what this version doesn't know is kept for when it is updated.",
+                            "They come from a newer MRE Download Manager: what this version doesn't know is kept for when it is updated.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 606.0,
@@ -1535,7 +1535,7 @@ impl OptionsDialog {
         let checks = [
             (
                 &mut s.launch_on_startup,
-                crate::i18n::mark("Launch Mister Download Manager on startup"),
+                crate::i18n::mark("Launch MRE Download Manager on startup"),
             ),
             (
                 &mut s.clipboard_autostart,
@@ -2448,7 +2448,7 @@ impl OptionsDialog {
             o.x + 30.0,
             o.y + 432.0,
             crate::i18n::t(
-                "Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
+                "MRE Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
             ),
             LIGHT_TEXT(),
             o.x + 392.0,
@@ -4675,7 +4675,7 @@ impl OptionsDialog {
             102.0,
             383.0,
             299.0,
-            "Select sounds for Mister Download Manager events",
+            "Select sounds for MRE Download Manager events",
         );
         let list_on_screen = r(o, 33.0, 112.0, 366.0, 250.0);
         list_frame(&p, list_on_screen);
@@ -6882,7 +6882,7 @@ impl OptionsDialog {
                             crate::i18n::fmt(
                                 // i18n: Options → General → Keys: the key named by {key} (Alt, Ctrl, Shift or Delete) is held while clicking a link to leave its download to the browser
                                 crate::i18n::t(
-                                    "Hold {key} while clicking a link to let the browser download it instead of Mister Download Manager.",
+                                    "Hold {key} while clicking a link to let the browser download it instead of MRE Download Manager.",
                                 ),
                                 &[("key", &crate::i18n::ltr(key))],
                             ),
